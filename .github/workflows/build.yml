@@ -1,0 +1,24 @@
+name: Build EXE
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with: { dotnet-version: 8.0.x }
+      - run: dotnet publish TitanAV.csproj -c Release -r win-x64 --self-contained true -o publish
+      - name: YARA
+        shell: pwsh
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          gh release download v4.5.2 -R VirusTotal/yara -p "*win64.zip" -O yara.zip
+          Expand-Archive yara.zip yara
+          Copy-Item (Get-ChildItem yara -Recurse -Filter yara64.exe).FullName publish/
+      - name: Installer
+        shell: pwsh
+        run: |
+          choco install innosetup --version=6.3.3 -y --allow-downgrade
+          & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" installer\setup.iss
+      - uses: actions/upload-artifact@v4
+        with: { name: TitanAV-Setup, path: output/TitanAV-Setup.exe }
