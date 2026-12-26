@@ -1,0 +1,1 @@
+# Her satıra bir zararlı dosya SHA-256 değeri (ör. MalwareBazaar dışa aktarımı)

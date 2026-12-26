@@ -1,0 +1,22 @@
+<Application x:Class="TitanAV.App" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" StartupUri="MainWindow.xaml">
+  <Application.Resources>
+    <Style TargetType="Button">
+      <Setter Property="Foreground" Value="#E8F6FF"/><Setter Property="Background" Value="#17222E"/>
+      <Setter Property="Margin" Value="0,0,8,8"/><Setter Property="Padding" Value="16,10"/><Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Template"><Setter.Value>
+        <ControlTemplate TargetType="Button">
+          <Border x:Name="b" Background="{TemplateBinding Background}" BorderBrush="#2B4357" BorderThickness="1" CornerRadius="8" Padding="{TemplateBinding Padding}">
+            <ContentPresenter HorizontalAlignment="Center"/>
+          </Border>
+          <ControlTemplate.Triggers>
+            <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="b" Property="BorderBrush" Value="#27D3F5"/></Trigger>
+            <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="b" Property="BorderBrush" Value="White"/></Trigger>
+            <Trigger Property="IsEnabled" Value="False"><Setter TargetName="b" Property="Opacity" Value="0.4"/></Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value></Setter>
+    </Style>
+    <Style TargetType="DataGridColumnHeader"><Setter Property="Background" Value="#17222E"/><Setter Property="Foreground" Value="#8FB3C9"/><Setter Property="Padding" Value="8"/></Style>
+    <Style TargetType="DataGridCell"><Setter Property="Padding" Value="6"/></Style>
+  </Application.Resources>
+</Application>
